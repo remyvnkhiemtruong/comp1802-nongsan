@@ -20,7 +20,7 @@ const Store = (() => {
     const map = new Map();
     if (!Array.isArray(input)) return [];
     for (const x of input) {
-      if (!x || !Number.isInteger(x.id) || !CONFIG.items.some(p => p.id === x.id) || !Number.isInteger(x.qty) || x.qty <= 0 || !Number.isFinite(x.qty)) continue;
+      if (!x || !Number.isInteger(x.id) || !CONFIG.items.some(p => p.id === x.id && Number.isFinite(p.price) && p.price > 0) || !Number.isInteger(x.qty) || x.qty <= 0 || !Number.isFinite(x.qty)) continue;
       map.set(x.id, Math.min(50, (map.get(x.id) || 0) + x.qty));
     }
     return Array.from(map, ([id, qty]) => ({id, qty}));
@@ -38,7 +38,7 @@ const Store = (() => {
     const pending = orders.filter(o => o && o.userId === u.id && o.cartCleared === false);
     if (!pending.length) return;
     // All mutations run recovery first, so no new items can be erased here.
-    write(cartName(u), []);
+    write(cartName(u), Array.isArray(pending[0].cartAfter) ? normalize(pending[0].cartAfter) : []);
     pending.forEach(o => { o.cartCleared = true; });
     write('orders', orders);
   }
@@ -75,6 +75,8 @@ const Store = (() => {
     const guest = normalize(read('cart:guest', []));
     if (guest.length) {
       const merged = normalize([...normalize(read(cartName(u), [])), ...guest]);
+      const selected = read('selection:cart:guest', null);
+      if (Array.isArray(selected)) write('selection:' + cartName(u), selected.filter(id => guest.some(x => x.id === id)));
       write('merge-pending', {target:cartName(u), merged});
       recoverMerge();
     }
@@ -113,7 +115,7 @@ const Store = (() => {
     u.hash = await digest(password, u.salt, u.passwordVersion);
   }
   function returnTo(value) {
-    if (typeof value !== 'string' || !/^(products|account|suggest|index|cart)\.html(?:[?#][^\\]*)?$/.test(value)) return 'account.html';
+    if (typeof value !== 'string' || !/^(products|product|checkout|account|suggest|index|cart)\.html(?:[?#][^\\]*)?$/.test(value)) return 'account.html';
     return value;
   }
   return {prefix, uuid, read, write, array, users, user, cartName, normalize, migrate, cart, setCart, login, loginDemo, logout, totals, digest, setPassword, returnTo};

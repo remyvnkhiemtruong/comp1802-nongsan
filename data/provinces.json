@@ -1,0 +1,240 @@
+[
+  {
+    "code": "01",
+    "name": "Thành phố Hà Nội",
+    "type": "city",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "04",
+    "name": "Tỉnh Cao Bằng",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "08",
+    "name": "Tỉnh Tuyên Quang",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "11",
+    "name": "Tỉnh Điện Biên",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "12",
+    "name": "Tỉnh Lai Châu",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "14",
+    "name": "Tỉnh Sơn La",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "15",
+    "name": "Tỉnh Lào Cai",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "19",
+    "name": "Tỉnh Thái Nguyên",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "20",
+    "name": "Tỉnh Lạng Sơn",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "22",
+    "name": "Thành phố Quảng Ninh",
+    "type": "city",
+    "effectiveFrom": "2026-09-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "24",
+    "name": "Thành phố Bắc Ninh",
+    "type": "city",
+    "effectiveFrom": "2026-09-20",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "25",
+    "name": "Tỉnh Phú Thọ",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "31",
+    "name": "Thành phố Hải Phòng",
+    "type": "city",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "33",
+    "name": "Tỉnh Hưng Yên",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "37",
+    "name": "Tỉnh Ninh Bình",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "38",
+    "name": "Tỉnh Thanh Hóa",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "40",
+    "name": "Tỉnh Nghệ An",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "42",
+    "name": "Tỉnh Hà Tĩnh",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "44",
+    "name": "Tỉnh Quảng Trị",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "46",
+    "name": "Thành phố Huế",
+    "type": "city",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "48",
+    "name": "Thành phố Đà Nẵng",
+    "type": "city",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "51",
+    "name": "Tỉnh Quảng Ngãi",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "52",
+    "name": "Tỉnh Gia Lai",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "56",
+    "name": "Tỉnh Khánh Hòa",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "66",
+    "name": "Tỉnh Đắk Lắk",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "68",
+    "name": "Tỉnh Lâm Đồng",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "75",
+    "name": "Thành phố Đồng Nai",
+    "type": "city",
+    "effectiveFrom": "2026-04-30",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "79",
+    "name": "Thành phố Hồ Chí Minh",
+    "type": "city",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "80",
+    "name": "Tỉnh Tây Ninh",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "82",
+    "name": "Tỉnh Đồng Tháp",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "86",
+    "name": "Tỉnh Vĩnh Long",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "91",
+    "name": "Tỉnh An Giang",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "92",
+    "name": "Thành phố Cần Thơ",
+    "type": "city",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  },
+  {
+    "code": "96",
+    "name": "Tỉnh Cà Mau",
+    "type": "province",
+    "effectiveFrom": "2025-07-01",
+    "source": "https://danhmuchanhchinh.nso.gov.vn/"
+  }
+]

@@ -1,47 +1,38 @@
 # Changelog
 
-## 2026-11-28
+- Tách danh sách combo sang `combos.html`. Liên kết combo cũ tự chuyển sang trang mới.
 
-### Updated
+## 2026-11-28 — Nâng cấp gian hàng
 
-- Cho phép đăng nhập bằng tên/email và mật khẩu bất kỳ không rỗng, không cần đăng ký; tên đăng nhập giữ ID/giỏ ổn định và không lưu mật khẩu nhập để demo.
+### Bổ sung
 
-- Tách giỏ và checkout sang cart.html, cập nhật toàn bộ liên kết và quay lại giỏ sau đăng nhập/đăng ký; hỗ trợ chuyển hướng liên kết giỏ cũ.
+- Trang chi tiết `product.html`, checkout riêng và trang xác nhận đơn đã lưu.
+- Chọn từng món/chọn tất cả trong giỏ; đặt một phần và giữ các món còn lại.
+- Hồ sơ cá nhân, sổ địa chỉ, bộ chọn tỉnh và xã/phường/đặc khu có tìm kiếm.
+- Bộ dữ liệu hành chính cục bộ gồm 34 cấp tỉnh, 3.321 cấp xã và 22 ánh xạ chuyển đổi xã thành phường năm 2026.
+- Migration địa chỉ có bản sao lưu, dấu phiên bản và cờ yêu cầu xác nhận với dữ liệu chưa đủ căn cứ.
+- Bộ lọc xuất xứ/khoảng giá, sắp xếp tên và đồng bộ trạng thái với URL.
+- Tài liệu thiết kế, dữ liệu hành chính, triển khai và công cụ tạo lại dữ liệu trình duyệt từ JSON.
 
-- Gỡ các chú thích mô phỏng/lưu trên thiết bị khỏi giao diện theo yêu cầu; nhãn và thông báo dùng cách diễn đạt ngắn gọn, không tuyên bố đã gửi cửa hàng hay đã thanh toán.
+### Điều chỉnh
 
-### Fixed
+- Trang chủ tập trung danh mục, sản phẩm, combo và lựa chọn theo xuất xứ; dùng nhận diện chung cho các trang.
+- Gỡ chứng nhận, phản hồi mặc định và cam kết thương mại thiếu căn cứ; giữ tên đặc sản truyền thống khi cần.
+- Chuẩn hóa xuất xứ sản phẩm theo đơn vị cấp tỉnh hiện hành, giữ tên cũ phục vụ tìm kiếm.
+- Khôi phục đơn sử dụng snapshot giỏ còn lại, giữ nguyên giá và địa chỉ lịch sử.
+- Giữ phí giao hàng 25.000 ₫ cho đơn dưới 200.000 ₫ và miễn phí từ ngưỡng này.
+- Giữ đăng nhập demo bằng tên/email và mật khẩu bất kỳ không rỗng, giỏ khách/tài khoản riêng, biểu mẫu và liên kết cũ.
 
-- Thay 11 ảnh sai/chưa phù hợp bằng ảnh chụp thật đúng loại; không còn dùng danh mục cache vi-v4.
-- Sáu combo lấy ảnh từ hai productIds; bỏ giảm 10% chưa có logic.
-- Menu chỉ có một gạch chân; tăng chữ, cho giá/nút wrap và card một cột trên điện thoại hẹp.
-- Tách giỏ khách/tài khoản; đăng xuất nạp đúng giỏ, badge giữ cấu trúc DOM.
-- Chuẩn hóa ID/số lượng, giới hạn 50, đồng bộ tab và đọc trạng thái hiện hành khi thao tác.
-- Checkout yêu cầu tài khoản, kiểm tra giao hàng, tính tiền từ danh mục và gắn chủ sở hữu.
-- Giữ giỏ khi ghi đơn thất bại; phục hồi dọn giỏ sau khi lưu đơn, không đặt trùng.
-- Dropdown mở chi tiết từ mọi trang; tìm kiếm chung hỗ trợ không dấu.
-- Nội dung phí giao hàng khớp mốc từ 200.000 ₫; biểu mẫu và đánh giá ghi đúng phạm vi mô phỏng.
+### Trạng thái xác minh
 
-### Added
+- Kiểm tra cấu trúc dữ liệu và kết quả kiểm thử thực tế ghi tại `docs/TEST_REPORT.md`.
+- Chưa có kết quả kiểm thử trình duyệt/screenshot/Lighthouse cho bản nâng cấp này trong môi trường hiện tại; không suy từ báo cáo phiên bản trước.
+- Dữ liệu hành chính đã đối chiếu nguồn ngày 28/11/2026, chưa có kiểm toán đầy đủ mọi thay đổi pháp lý sau 20/09/2026.
+- Chưa xác nhận quyền sử dụng đầy đủ mọi tài nguyên ảnh kế thừa; xem `images/SOURCES.md`.
 
-- Trang đề xuất nông sản, điền sẵn từ khóa và kiểm tra dữ liệu.
-- Trang tài khoản, giỏ riêng và lịch sử đơn cá nhân có snapshot giá.
-- js/state.js: migration ID/session/giỏ, nhật ký hợp nhất, khôi phục đơn.
-- PBKDF2 có phiên bản, tương thích SHA-256 cũ và nâng cấp sau đăng nhập.
-- Placeholder trung tính, nguồn ảnh/giấy phép, kiểm thử và báo cáo nghiệm thu.
+## Các thay đổi trước lần nâng cấp
 
-### Removed
-
-- Thêm/xóa sản phẩm công khai, upload ảnh base64 vào localStorage.
-- Danh sách đơn hàng mọi khách trên trang quản lý.
-- Quảng cáo tích điểm/voucher/ưu đãi chưa triển khai.
-
-### Known limitations
-
-- Bản mô phỏng cục bộ, không có backend/thanh toán thực tế.
-- Ảnh khoai/đậu chưa chứng minh đúng giống; bắp gồm nếp trắng và tím, bí chưa có mặt cắt. Không khẳng định vùng trồng của ảnh.
-- Hai ảnh kế thừa cần bổ sung quyền sử dụng từ tác giả repository.
-- Chưa có đủ bộ tệp ảnh trước/sau cho mọi màn hình; xem báo cáo nghiệm thu.
-
-- Khôi phục màn hình đặt hàng thành công với đầy đủ thông tin giao nhận và nút tiếp tục đi chợ.
-- Thay ảnh khoai ruột vàng cam và bí hồ lô cắt đôi; sửa nút đóng chi tiết 44px, luôn hiện khi cuộn.
+- Tách giỏ thành trang riêng, tài khoản có ID ổn định và giỏ riêng, hợp nhất giỏ khách có khả năng khôi phục.
+- Hỗ trợ đăng nhập demo không cần đăng ký trước; duy trì đăng ký/đổi mật khẩu bằng Web Crypto cho luồng cũ.
+- Bổ sung đề xuất nông sản, lịch sử đơn cá nhân, ảnh chụp sản phẩm cục bộ và kiểm thử trạng thái.
+- Gỡ quản lý sản phẩm công khai và danh sách đơn của mọi khách. Báo cáo lịch sử được giữ tại `docs/VERIFICATION.md`.

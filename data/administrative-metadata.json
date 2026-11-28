@@ -1,0 +1,16 @@
+{
+  "version": "2026-11-28",
+  "checkedAt": "2026-11-28",
+  "provinceCount": 34,
+  "wardCount": 3321,
+  "sources": [
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/19ttg.signed.pdf",
+    "https://danhmuchanhchinh.nso.gov.vn/",
+    "https://danhmuchanhchinh.nso.gov.vn/NghiDinh.aspx",
+    "https://vanban.chinhphu.vn/?docid=219223&pageid=27160",
+    "https://vanban.chinhphu.vn/?docid=217876&pageid=27160"
+  ],
+  "limitations": [
+    "Automated extraction of the 2025 official annex; 2026 changes require resolution-level reconciliation. No claim of an exhaustive legal audit after 20 September 2026."
+  ]
+}

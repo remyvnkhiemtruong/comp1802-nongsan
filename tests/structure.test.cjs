@@ -7,7 +7,10 @@ let checks=0;
 for(const file of readdirSync('.').filter(f=>f.endsWith('.html'))){
   const html=readFileSync(file,'utf8');
   assert.ok(/<html lang="vi">/.test(html),file+' language');
-  assert.equal((html.match(/aria-current="page"/g)||[]).length,file==='manage.html'||['account.html','login.html','register.html','change-password.html'].includes(file)?0:1,file+' active menu');
+  const activeCount=(html.match(/aria-current="page"/g)||[]).length;
+  assert.equal(activeCount,['index.html','products.html','combos.html','about.html','contact.html','feedback.html','suggest.html'].includes(file)?1:0,file+' active menu');
+  assert.equal(html.includes('id="combo-list"'),file==='combos.html',file+' standalone combo listing');
+  assert.ok(!html.includes('products.html#combos'),file+' links use the standalone combo page');
   assert.ok(!/data-form="manage"|data-delete-product|manage-orders-list/.test(html),file+' public management removed');
   assert.equal(html.includes('id="basket"'),file==='cart.html',file+' cart lives on its own page');
   assert.ok(!html.includes('products.html#basket'),file+' cart links use the dedicated page');
@@ -19,6 +22,7 @@ for(const file of readdirSync('.').filter(f=>f.endsWith('.html'))){
   }
   if(file!=='manage.html'){
     assert.ok(html.indexOf('js/data.js')<html.indexOf('js/state.js')&&html.indexOf('js/state.js')<html.indexOf('js/main.js'),file+' script order');
+    assert.ok(html.indexOf('js/administrative-data.js')<html.indexOf('js/address.js')&&html.indexOf('js/address.js')<html.indexOf('js/main.js')&&html.indexOf('js/main.js')<html.indexOf('js/storefront.js'),file+' address/storefront script order');
     assert.ok(html.includes('data-account-link'),file+' stable account selector');
   }
   checks++;

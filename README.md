@@ -1,91 +1,101 @@
-# VƯỜN SỚM — Website nông sản địa phương
+# VƯỜN SỚM — Website mua nông sản sạch
 
-Website bài tập bằng HTML5, CSS3, Vanilla JavaScript, localStorage và Web Crypto API. Gồm 12 sản phẩm và 6 combo mẫu. Không có backend, giao hàng hay thanh toán thực tế; xuất xứ và chứng nhận là dữ liệu minh họa.
+Kiểm thử trình duyệt và chụp ảnh có thể chạy bằng `node scripts/verify-browser.cjs` khi máy đã có Playwright và Chrome, đồng thời cho phép máy chủ HTTP local. Script dùng ngữ cảnh trình duyệt riêng, kiểm tra các chiều rộng 320–2560 px và lưu ảnh vào `docs/screenshots/`. Phiên triển khai hiện tại chưa chạy được bước này; xem `docs/TEST_REPORT.md`.
 
-## Chạy website
+Dự án học phần Thiết kế Web COMP1802, xây dựng bằng HTML5, CSS3 và JavaScript thuần. Website gồm 12 sản phẩm và 6 combo, tìm kiếm, lọc, giỏ hàng riêng, đặt hàng và tài khoản cục bộ. Không có backend hoặc thanh toán thật.
+
+## Chạy local
 
 ```sh
 python -m http.server 8000
 ```
 
-Mở `http://localhost:8000`. Dùng HTTPS hoặc localhost để Web Crypto hoạt động; không mở bằng `file://`. Không cần Node.js để sử dụng website.
+Mở `http://localhost:8000`. Dùng localhost hoặc HTTPS; đăng ký và đổi mật khẩu cần Web Crypto. Không cần cài npm package để sử dụng website. Node.js chỉ dùng cho các công cụ phát triển và kiểm thử.
+
+## Luồng sử dụng
+
+1. Tìm bằng tên, danh mục hoặc xuất xứ, có dấu hoặc không dấu. Trang sản phẩm hỗ trợ bộ lọc giá, xuất xứ và sắp xếp theo tên/giá; trạng thái lọc được lưu trong URL.
+2. Mở trang chi tiết, thêm từng sản phẩm hoặc một combo vào giỏ. Số lượng mỗi loại từ 1 đến 50; giá combo bằng tổng các món thành phần.
+3. Trong `cart.html`, chọn các món muốn đặt, điều chỉnh số lượng hoặc xóa. Đơn dưới 200.000 ₫ có phí 25.000 ₫; từ 200.000 ₫ miễn phí.
+4. Đăng nhập bằng tên/email bất kỳ và mật khẩu không rỗng. Không cần tài khoản thật; mật khẩu nhập khi đăng nhập demo không được lưu. Cùng tên được chuẩn hóa sẽ mở lại cùng hồ sơ cục bộ.
+5. Điền người nhận và địa chỉ hai cấp tại `checkout.html`, kiểm tra đơn rồi xác nhận. Chỉ các món được đặt bị lấy khỏi giỏ; các món khác được giữ lại. Xem xác nhận và lịch sử trong tài khoản.
+6. Tài khoản hỗ trợ đổi họ tên, lưu địa chỉ và xem đơn. Tài khoản đăng ký theo luồng cũ vẫn có chức năng đổi mật khẩu. Góp ý, liên hệ và đề xuất được lưu cục bộ.
 
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `index.html` | Trang chủ, sản phẩm nổi bật, combo |
-| `products.html` | Tìm kiếm, lọc, sắp xếp và chi tiết sản phẩm |
-| `cart.html` | Giỏ hàng riêng, số lượng, tổng tiền và đặt hàng |
-| `suggest.html` | Đề xuất nông sản muốn mua |
-| `account.html` | Thông tin tài khoản và lịch sử đơn cá nhân |
-| `login.html`, `register.html`, `change-password.html` | Tài khoản |
-| `about.html`, `contact.html`, `feedback.html` | Câu chuyện, liên hệ, góp ý |
-| `manage.html` | Chuyển hướng tương thích sang đề xuất |
-| `js/data.js` | Danh mục chính thức |
-| `js/state.js` | Lưu trữ, migration, xác thực, giỏ và khôi phục |
-| `js/main.js` | Render, tìm kiếm, sự kiện, biểu mẫu |
-| `css/` | Bố cục, nhận diện và responsive |
-| `images/products/`, `images/SOURCES.md` | Ảnh cục bộ và nguồn/giấy phép |
-| `tests/` | Kiểm thử không cần package |
-| `docs/VERIFICATION.md` | Kết quả kiểm thử và giới hạn bàn giao |
+| `index.html` | Danh mục nhanh, sản phẩm, combo và xuất xứ |
+| `products.html` | Tìm kiếm, bộ lọc và sắp xếp sản phẩm |
+| `combos.html` | Danh sách combo và thêm trọn bộ vào giỏ |
+| `product.html?id=ID` | Chi tiết và sản phẩm liên quan |
+| `cart.html` | Giỏ hàng và lựa chọn món đặt |
+| `checkout.html` | Giao hàng, phương thức và xác nhận |
+| `order-success.html?id=ID` | Đơn đã lưu của tài khoản hiện tại |
+| `account.html` | Hồ sơ, sổ địa chỉ và lịch sử đơn |
+| `login.html`, `register.html`, `change-password.html` | Các luồng tài khoản |
+| `about.html`, `contact.html`, `feedback.html`, `suggest.html` | Các trang thông tin và biểu mẫu |
+| `manage.html` | Liên kết cũ chuyển sang đề xuất nông sản |
+| `js/data.js` | Danh mục sản phẩm và combo |
+| `js/state.js` | Giỏ, phiên, lưu trữ và khôi phục |
+| `js/main.js`, `js/storefront.js` | Render và thao tác các trang |
+| `js/address.js` | Địa chỉ hai cấp và migration |
+| `data/`, `js/administrative-data.js` | Dữ liệu hành chính nguồn và bản dùng trên trình duyệt |
+| `css/`, `images/`, `fonts/` | Giao diện và tài nguyên cục bộ |
+| `scripts/`, `tests/`, `docs/` | Công cụ, kiểm thử và tài liệu bàn giao |
 
-## Hướng dẫn
+## Lưu trữ và khôi phục
 
-1. Tìm sản phẩm có dấu hoặc không dấu, lọc danh mục, sắp xếp giá. Dropdown trên header cho phép mua nhanh hoặc mở chi tiết, kể cả từ trang khác.
-2. Thêm từng món hoặc trọn combo vào giỏ khách. Mỗi loại tối đa 50 đơn vị nguyên. Giá combo là tổng thành phần, không có giảm giá 10%.
-3. Chọn Tài khoản → Đăng nhập. Có thể nhập tên hoặc email bất kỳ và mật khẩu không rỗng, không cần đăng ký trước hoặc kiểm tra mật khẩu đúng/sai. Cùng tên được trim/lowercase sẽ mở lại cùng tài khoản cục bộ; mật khẩu nhập khi đăng nhập không được lưu. Biểu mẫu đăng ký vẫn có thể dùng nếu muốn đặt họ tên riêng.
-4. Đăng nhập hợp nhất giỏ khách vào giỏ cá nhân theo ID sản phẩm. Đăng xuất trở về giỏ khách, giữ giỏ riêng cho lần đăng nhập sau. Giỏ của A không hiển thị cho B.
-5. Mở **Giỏ đi chợ** để vào `cart.html`, điều chỉnh số lượng và xem tổng tiền. Đăng nhập rồi quay lại trang giỏ để điền thông tin giao hàng và **Lưu đơn hàng**. Đơn dưới 200.000 ₫ có phí 25.000 ₫, từ 200.000 ₫ miễn phí. COD/QR đều là mô phỏng.
-6. Mở Tài khoản của tôi để xem đơn của chính mình, tên/giá tại thời điểm đặt và các khoản tiền. Tài khoản tạo trực tiếp khi đăng nhập không có mật khẩu cần thay đổi; tài khoản đăng ký vẫn giữ chức năng đổi mật khẩu cũ.
-7. Khi không tìm thấy sản phẩm, chọn **Đề xuất nông sản này**. Từ khóa được điền sẵn, không tự gửi. Khách cũng gửi được; cần tên, danh mục và ít nhất email hoặc điện thoại hợp lệ. Đề xuất không thêm sản phẩm vào danh mục.
+Các khóa có tiền tố `comp1802:organic:`. Không gọi `localStorage.clear()` để nâng cấp.
 
-## Lưu trữ và migration
-
-Mọi key có tiền tố `comp1802:organic:`.
-
-| Key | Nội dung |
+| Khóa | Mục đích |
 |---|---|
-| `users` | ID ổn định, tên, email/tên đăng nhập; tài khoản demo có demo=true, không có mật khẩu; tài khoản đăng ký cũ giữ salt/hash/passwordVersion |
-| `session` | `{id,name,email}`, đối chiếu users; không có mật khẩu/hash/salt |
-| `cart:guest` | Giỏ khách `[{id,qty}]` |
-| `cart:user:<ID>` | Giỏ riêng từng tài khoản |
-| `cart:legacy` | Bản sao giỏ chung cũ |
-| `migration-v5` | Đánh dấu migration xong |
-| `merge-pending` | Nhật ký phục hồi hợp nhất, về null khi xong |
-| `orders` | Owner userId, snapshot sản phẩm, tiền, thời gian, trạng thái, cartCleared |
-| `suggestions` | Nhu cầu, liên hệ, userId hoặc null, pending, thời gian |
-| `contact`, `feedback` | Lời nhắn và góp ý chỉ trên thiết bị |
+| `users`, `session` | Hồ sơ có ID ổn định và phiên hiện tại |
+| `cart:guest`, `cart:user:<ID>` | Giỏ khách và giỏ từng tài khoản |
+| `cart:legacy`, `migration-v5` | Giữ giỏ cũ và đánh dấu chuyển đổi |
+| `merge-pending` | Khôi phục việc hợp nhất giỏ khách |
+| `selection:cart:guest`, `selection:cart:user:<ID>` | Các ID được chọn đặt hàng |
+| `orders` | Snapshot tên, giá, số lượng, địa chỉ và tiền tại lúc đặt |
+| `delivery`, `addresses:user:<ID>` | Nơi giao hàng và sổ địa chỉ |
+| `address-backup-v1`, `address-migration-v1` | Bản sao dữ liệu địa chỉ trước chuyển đổi và phiên bản migration |
+| `suggestions`, `contact`, `feedback` | Đề xuất và nội dung biểu mẫu |
 
-Tài khoản cũ được bổ sung ID và cập nhật session theo email. Luồng đăng nhập hiện dùng tên tài khoản để mở phiên cục bộ, không xác thực mật khẩu. Đăng ký và đổi mật khẩu của tài khoản đăng ký vẫn dùng PBKDF2-SHA256 (210.000 vòng, 256 bit); không lưu mật khẩu thuần. Danh mục lấy trực tiếp CONFIG.items; key items và data-version=vi-v4 cũ được giữ nhưng không còn quyết định nội dung gian hàng.
+Giỏ cũ không rõ chủ được lưu lại, không tự gán cho tài khoản đang đăng nhập. Đơn đã lưu nhưng chưa dọn giỏ được khôi phục từ `cartAfter`; đơn cũ chưa có trường này giữ cơ chế khôi phục tương thích. Migration địa chỉ chỉ áp dụng ánh xạ duy nhất, đánh dấu thông tin chưa đủ để người dùng xác nhận và giữ nguyên địa chỉ lịch sử trong đơn hàng. Xem [dữ liệu hành chính](docs/ADMINISTRATIVE_DATA.md).
 
-Giỏ cũ sao lưu một lần. Nếu đang là khách và chưa có giỏ khách mới, chuyển dữ liệu hợp lệ sang giỏ khách. Nếu đang đăng nhập, giỏ không rõ chủ chỉ lưu legacy, không gán vào tài khoản. Đơn cũ thiếu userId giữ nguyên và không hiển thị trong lịch sử cá nhân. Không gọi localStorage.clear().
+## Cập nhật dữ liệu hành chính
 
-Hợp nhất bị gián đoạn được khôi phục từ merge-pending. Đơn đã lưu nhưng dọn giỏ thất bại được khôi phục từ cartCleared, tránh đặt lại. Lỗi ghi bộ nhớ không báo thành công. Storage event đồng bộ nhiều tab; thao tác giỏ luôn đọc tài khoản hiện hành. localStorage không có giao dịch đa tab: hai thao tác ghi thực sự đồng thời vẫn có thể ghi đè nhau.
+Rà soát văn bản có hiệu lực, sửa JSON trong `data/`, cập nhật nguồn/ngày kiểm tra trong metadata, rồi chạy:
 
-## Giới hạn
+```sh
+node scripts/build-administrative-data.cjs
+node scripts/build-administrative-data.cjs --check
+```
 
-- Dữ liệu chỉ trên trình duyệt/nguồn web hiện tại, không đồng bộ giữa thiết bị, localhost và tên miền thật.
-- Phân tách giỏ/lịch sử là logic ứng dụng, không phải phân quyền server. DevTools có thể đọc/sửa dữ liệu. Không dùng mật khẩu thật hoặc thông tin nhạy cảm.
-- Đề xuất/liên hệ chưa gửi tới cửa hàng, đơn không được xử lý thực tế, QR không xác nhận thanh toán. Đánh giá mặc định ghi rõ minh họa. Không có tích điểm/voucher.
-- Ảnh chỉ minh họa loại sản phẩm, không chứng minh vùng trồng. Một số ảnh chưa xác minh đúng giống; xem images/SOURCES.md. Banner và mật ong kế thừa chưa có hồ sơ giấy phép từ repository gốc.
+Bản dữ liệu hiện có 34 đơn vị cấp tỉnh và 3.321 đơn vị cấp xã, bao gồm 22 chuyển đổi xã thành phường năm 2026. Ngày đối chiếu nguồn: 28/11/2026. Đây không phải cam kết đã kiểm toán pháp lý đầy đủ mọi thay đổi phát sinh sau 20/09/2026. Không tự tạo mã hoặc dùng đề án chưa có hiệu lực.
 
 ## Kiểm thử
 
 ```sh
 node --check js/data.js
 node --check js/state.js
+node --check js/address.js
 node --check js/main.js
-node tests/state.test.cjs
-node tests/structure.test.cjs
+node --check js/storefront.js
+node scripts/build-administrative-data.cjs --check
+node --test tests/*.test.cjs
 ```
 
-Node chỉ dành cho kiểm thử. Không có npm build. Xem docs/VERIFICATION.md cho kiểm thử trình duyệt thực tế.
+Kết quả lần nâng cấp hiện tại nằm trong [TEST_REPORT.md](docs/TEST_REPORT.md). [VERIFICATION.md](docs/VERIFICATION.md) là báo cáo phiên bản trước, không xác nhận giao diện hoặc tính năng mới. Kiểm tra trình duyệt, screenshot, responsive và Lighthouse phải thực hiện riêng trên bản mã mới.
 
 ## GitHub Pages
 
-Giữ nguyên `.github/workflows/jekyll-gh-pages.yml`. Tài nguyên và điều hướng dùng đường dẫn tương đối, hỗ trợ project site dưới `/comp1802-nongsan/`. Trong Settings → Pages chọn GitHub Actions; workflow chạy khi bạn push nhánh main hoặc chạy thủ công.
+Giữ workflow `.github/workflows/jekyll-gh-pages.yml`. Trong Settings → Pages chọn GitHub Actions. Các đường dẫn trang và tài nguyên là tương đối để hỗ trợ `/comp1802-nongsan/`. Không có bước build bắt buộc. Kiểm thử trước khi push nhánh được workflow theo dõi; push có thể kích hoạt triển khai.
 
-## Quyền sử dụng ảnh
+## Giới hạn và tài nguyên
 
-Xem [images/SOURCES.md](images/SOURCES.md) cho từng ảnh, tác giả, giấy phép và thay đổi nén/kích thước. Ảnh CC BY-SA giữ giấy phép tương ứng; MIT của mã nguồn không thay giấy phép ảnh. Font Noto Serif dùng `fonts/OFL.txt`.
+- Dữ liệu chỉ thuộc trình duyệt và origin đang mở; không đồng bộ giữa thiết bị hoặc tên miền. Người dùng có thể sửa dữ liệu bằng DevTools; đây không phải xác thực hay phân quyền máy chủ.
+- Không dùng mật khẩu thật hoặc dữ liệu nhạy cảm để demo. Luồng đăng ký cũ lưu PBKDF2 có phiên bản, không lưu mật khẩu thuần.
+- Đơn hàng không gửi tới đơn vị bán hàng; liên hệ và đề xuất không được gửi ra ngoài. Chọn COD hoặc QR mô phỏng không phát sinh giao dịch tài chính.
+- `localStorage` không hỗ trợ giao dịch nhiều tab; thao tác ghi đồng thời vẫn có thể xung đột. Dung lượng hoặc quyền lưu trữ bị chặn sẽ làm thao tác lưu thất bại.
+- Xuất xứ được chuẩn hóa tới cấp tỉnh khi nguồn không đủ căn cứ xác định xã. Tên đặc sản truyền thống có thể được giữ để tìm kiếm.
+- Nguồn và giấy phép ảnh xem [images/SOURCES.md](images/SOURCES.md); ảnh sản phẩm không chứng minh nguồn gốc lô hàng hoặc chứng nhận. Các tài nguyên kế thừa chưa đủ hồ sơ quyền sử dụng được ghi tại đó. Giấy phép mã nguồn không thay giấy phép ảnh/font.

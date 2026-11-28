@@ -115,7 +115,7 @@ const Store = (() => {
     u.hash = await digest(password, u.salt, u.passwordVersion);
   }
   function returnTo(value) {
-    if (typeof value !== 'string' || !/^(products|product|checkout|account|suggest|index|cart)\.html(?:[?#][^\\]*)?$/.test(value)) return 'account.html';
+    if (typeof value !== 'string' || !/^(products|product|checkout|account|index|cart)\.html(?:[?#][^\\]*)?$/.test(value)) return 'account.html';
     return value;
   }
   return {prefix, uuid, read, write, array, users, user, cartName, normalize, migrate, cart, setCart, login, loginDemo, logout, totals, digest, setPassword, returnTo};

@@ -8,7 +8,7 @@ for(const file of readdirSync('.').filter(f=>f.endsWith('.html'))){
   const html=readFileSync(file,'utf8');
   assert.ok(/<html lang="vi">/.test(html),file+' language');
   const activeCount=(html.match(/aria-current="page"/g)||[]).length;
-  assert.equal(activeCount,['index.html','products.html','combos.html','about.html','contact.html','feedback.html','suggest.html'].includes(file)?1:0,file+' active menu');
+  assert.equal(activeCount,['index.html','products.html','combos.html','about.html','contact.html','feedback.html'].includes(file)?1:0,file+' active menu');
   assert.equal(html.includes('id="combo-list"'),file==='combos.html',file+' standalone combo listing');
   assert.ok(!html.includes('products.html#combos'),file+' links use the standalone combo page');
   assert.ok(!/data-form="manage"|data-delete-product|manage-orders-list/.test(html),file+' public management removed');

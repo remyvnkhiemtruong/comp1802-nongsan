@@ -19,7 +19,7 @@ Mở `http://localhost:8000`. Dùng localhost hoặc HTTPS; đăng ký và đổ
 3. Trong `cart.html`, chọn các món muốn đặt, điều chỉnh số lượng hoặc xóa. Đơn dưới 200.000 ₫ có phí 25.000 ₫; từ 200.000 ₫ miễn phí.
 4. Đăng nhập bằng tên/email bất kỳ và mật khẩu không rỗng. Không cần tài khoản thật; mật khẩu nhập khi đăng nhập demo không được lưu. Cùng tên được chuẩn hóa sẽ mở lại cùng hồ sơ cục bộ.
 5. Điền người nhận và địa chỉ hai cấp tại `checkout.html`, kiểm tra đơn rồi xác nhận. Chỉ các món được đặt bị lấy khỏi giỏ; các món khác được giữ lại. Xem xác nhận và lịch sử trong tài khoản.
-6. Tài khoản hỗ trợ đổi họ tên, lưu địa chỉ và xem đơn. Tài khoản đăng ký theo luồng cũ vẫn có chức năng đổi mật khẩu. Góp ý, liên hệ và đề xuất được lưu cục bộ.
+6. Tài khoản hỗ trợ đổi họ tên, lưu địa chỉ và xem đơn. Tài khoản đăng ký theo luồng cũ vẫn có chức năng đổi mật khẩu. Góp ý và liên hệ được lưu cục bộ.
 
 ## Cấu trúc
 
@@ -34,8 +34,8 @@ Mở `http://localhost:8000`. Dùng localhost hoặc HTTPS; đăng ký và đổ
 | `order-success.html?id=ID` | Đơn đã lưu của tài khoản hiện tại |
 | `account.html` | Hồ sơ, sổ địa chỉ và lịch sử đơn |
 | `login.html`, `register.html`, `change-password.html` | Các luồng tài khoản |
-| `about.html`, `contact.html`, `feedback.html`, `suggest.html` | Các trang thông tin và biểu mẫu |
-| `manage.html` | Liên kết cũ chuyển sang đề xuất nông sản |
+| `about.html`, `contact.html`, `feedback.html` | Các trang thông tin và biểu mẫu |
+| `manage.html` | Liên kết cũ chuyển sang danh mục sản phẩm |
 | `js/data.js` | Danh mục sản phẩm và combo |
 | `js/state.js` | Giỏ, phiên, lưu trữ và khôi phục |
 | `js/main.js`, `js/storefront.js` | Render và thao tác các trang |
@@ -58,7 +58,7 @@ Các khóa có tiền tố `comp1802:organic:`. Không gọi `localStorage.clear
 | `orders` | Snapshot tên, giá, số lượng, địa chỉ và tiền tại lúc đặt |
 | `delivery`, `addresses:user:<ID>` | Nơi giao hàng và sổ địa chỉ |
 | `address-backup-v1`, `address-migration-v1` | Bản sao dữ liệu địa chỉ trước chuyển đổi và phiên bản migration |
-| `suggestions`, `contact`, `feedback` | Đề xuất và nội dung biểu mẫu |
+| `contact`, `feedback` | Nội dung biểu mẫu |
 
 Giỏ cũ không rõ chủ được lưu lại, không tự gán cho tài khoản đang đăng nhập. Đơn đã lưu nhưng chưa dọn giỏ được khôi phục từ `cartAfter`; đơn cũ chưa có trường này giữ cơ chế khôi phục tương thích. Migration địa chỉ chỉ áp dụng ánh xạ duy nhất, đánh dấu thông tin chưa đủ để người dùng xác nhận và giữ nguyên địa chỉ lịch sử trong đơn hàng. Xem [dữ liệu hành chính](docs/ADMINISTRATIVE_DATA.md).
 
@@ -95,7 +95,7 @@ Giữ workflow `.github/workflows/jekyll-gh-pages.yml`. Trong Settings → Pages
 
 - Dữ liệu chỉ thuộc trình duyệt và origin đang mở; không đồng bộ giữa thiết bị hoặc tên miền. Người dùng có thể sửa dữ liệu bằng DevTools; đây không phải xác thực hay phân quyền máy chủ.
 - Không dùng mật khẩu thật hoặc dữ liệu nhạy cảm để demo. Luồng đăng ký cũ lưu PBKDF2 có phiên bản, không lưu mật khẩu thuần.
-- Đơn hàng không gửi tới đơn vị bán hàng; liên hệ và đề xuất không được gửi ra ngoài. Chọn COD hoặc QR mô phỏng không phát sinh giao dịch tài chính.
+- Đơn hàng không gửi tới đơn vị bán hàng; liên hệ và góp ý được lưu cục bộ. Chọn COD hoặc QR mô phỏng không phát sinh giao dịch tài chính.
 - `localStorage` không hỗ trợ giao dịch nhiều tab; thao tác ghi đồng thời vẫn có thể xung đột. Dung lượng hoặc quyền lưu trữ bị chặn sẽ làm thao tác lưu thất bại.
 - Xuất xứ được chuẩn hóa tới cấp tỉnh khi nguồn không đủ căn cứ xác định xã. Tên đặc sản truyền thống có thể được giữ để tìm kiếm.
 - Nguồn và giấy phép ảnh xem [images/SOURCES.md](images/SOURCES.md); ảnh sản phẩm không chứng minh nguồn gốc lô hàng hoặc chứng nhận. Các tài nguyên kế thừa chưa đủ hồ sơ quyền sử dụng được ghi tại đó. Giấy phép mã nguồn không thay giấy phép ảnh/font.

@@ -32,7 +32,6 @@ try { Store.migrate(); cart = Store.cart(); } catch { say('Không thể chuyển
 const suggestions = CONFIG.buyingSuggestions || [];
 const normalizeSearch = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
 const matchesSearch = (p, q) => normalizeSearch([p.name, p.origin, p.legacyOrigin, p.category, p.description].join(' ')).includes(normalizeSearch(q));
-const suggestionLink = q => 'suggest.html?' + new URLSearchParams({q});
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && !e.target.dataset.fallback) { e.target.dataset.fallback = 'true'; e.target.src = 'images/placeholder.svg'; } }, true);
 // Cập nhật số lượng giỏ hàng trên thanh header
 function updateCartBadge() {
@@ -49,7 +48,7 @@ function cards(list, target) {
   const el = $(target);
   if (!el) return;
   if (!list.length) {
-    el.innerHTML = `<div class="empty"><p>Chưa có nông sản phù hợp với tìm kiếm của bạn.</p><a class="button" href="${esc(suggestionLink($('#search')?.value || ''))}">Đề xuất nông sản này</a></div>`;
+    el.innerHTML = `<div class="empty"><p>Chưa có nông sản phù hợp với tìm kiếm của bạn.</p><p>Thử tên khác hoặc xóa bớt bộ lọc.</p></div>`;
     return;
   }
   el.innerHTML = list.map(p => `<article class="item" data-id="${p.id}"><a class="item-thumb" href="product.html?id=${p.id}"><img src="${esc(p.image)}" alt="${esc(p.name)}" width="320" height="320" loading="lazy"></a><div class="item-body"><small class="item-meta">${esc(p.unit)}</small><h3 class="item-title"><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3><p class="item-origin">${esc(p.origin)}</p><div class="item-foot"><span class="price">${money(p.price)}</span><button type="button" class="btn-add" data-add="${p.id}" aria-label="Thêm ${esc(p.name)} vào giỏ">+ Thêm</button></div></div></article>`).join('');
@@ -158,7 +157,7 @@ function initSearchSuggestions() {
               </div>
               <button type="button" class="btn-sugg-buy" data-add="${p.id}" title="Thêm vào giỏ">+ Mua ngay</button>
             </div>
-          `).join('') : `<p class="sugg-empty">Không tìm thấy nông sản phù hợp.</p><a href="${esc(suggestionLink(keyword))}">Đề xuất nông sản này</a>`}
+          `).join('') : `<p class="sugg-empty">Không tìm thấy nông sản phù hợp.</p>`}
         </div>
 
         <div class="sugg-header" style="margin-top: 14px;">
@@ -389,13 +388,6 @@ if (/\/(login|register)\.html$/.test(location.pathname)) {
 
 const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length<=254;
 const validPhone = s => /^(?:0\d{9,10}|\+84\d{9,10})$/.test(s);
-const suggestionForm = $('[data-form="suggestion"]');
-if (suggestionForm) {
-  suggestionForm.elements.category.innerHTML = '<option value="">Chọn danh mục</option>' + [...CONFIG.categories,'Khác'].map(c=>`<option>${esc(c)}</option>`).join('');
-  suggestionForm.elements.productName.value = (new URLSearchParams(location.search).get('q') || '').slice(0,120);
-  const u = Store.user();
-  if (u) { suggestionForm.elements.name.value = u.name; if (validEmail(u.email)) suggestionForm.elements.email.value = u.email; }
-}
 function textField(data, field, max, required = false) {
   const value = String(data[field] || '').trim();
   if ((required && !value) || value.length>max) throw Error('Vui lòng điền đầy đủ thông tin và đúng giới hạn độ dài.');
@@ -464,17 +456,6 @@ document.addEventListener('submit', async e => {
         Store.login(u);
         location.assign(Store.returnTo(new URLSearchParams(location.search).get('returnTo')));
       }
-    } else if (type==='suggestion') {
-      const value = {id:Store.uuid(),userId:Store.user()?.id || null,status:'pending',createdAt:new Date().toISOString()};
-      for (const [field,max,required] of [['productName',120,true],['category',80,true],['origin',160],['unit',40],['message',2000],['name',100,true],['email',254],['phone',20]]) value[field]=textField(data,field,max,required);
-      if (![...CONFIG.categories,'Khác'].includes(value.category)) throw Error('Vui lòng chọn danh mục hợp lệ.');
-      if ((!value.email && !value.phone) || (value.email && !validEmail(value.email)) || (value.phone && !validPhone(value.phone))) throw Error('Vui lòng cung cấp email hoặc số điện thoại hợp lệ.');
-      for (const field of ['quantity','desiredPrice']) {
-        value[field]=String(data[field]).trim()==='' ? null : Number(data[field]);
-        if (value[field]!==null && (!Number.isFinite(value[field]) || value[field]<0 || value[field]>(field==='quantity'?1000000:1000000000))) throw Error('Số lượng hoặc mức giá không hợp lệ.');
-      }
-      Store.write('suggestions',[...Store.array('suggestions'),value]);
-      f.reset(); say('Đã lưu đề xuất của bạn.');
     } else if (['contact','feedback'].includes(type)) {
       const name = textField(data,'name',100,true);
       const message = textField(data,'message',2000,true);

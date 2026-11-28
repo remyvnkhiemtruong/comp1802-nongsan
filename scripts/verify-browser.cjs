@@ -82,7 +82,7 @@ async function run(){
   await check('Order confirmation is visible',async()=>{assert.ok((await page.locator('#order-success').innerText()).includes('Đã lưu đơn hàng'));});await screenshot('order-success');
   await go('account.html');await screenshot('account');assert.equal(await page.locator('.order-item-card').count(),1);
   await go('cart.html');await check('Unpurchased product remains after reload',async()=>{await page.reload();assert.equal(await page.locator('.basket-row').count(),1);assert.ok((await page.locator('.basket-row').innerText()).includes('Cà chua'));});
-  for(const [file,name] of [['contact.html','contact'],['suggest.html','suggest']]){await go(file);await screenshot(name);await noOverflow();}
+  for(const [file,name] of [['contact.html','contact']]){await go(file);await screenshot(name);await noOverflow();}
   assert.deepEqual(report.errors,[],'Browser console/resource errors');
   await context.close();
 }

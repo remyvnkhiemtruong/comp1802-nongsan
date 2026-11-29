@@ -49,6 +49,7 @@ test('success page escapes saved customer content and uses historical totals',()
   const source=readFileSync('js/storefront.js','utf8');
   vm.runInContext(source.slice(source.indexOf('function summaryMarkup'),source.indexOf('function renderBasket'))+source.slice(source.indexOf('function showSavedOrder'),source.indexOf('function renderProfileForms')),f.context);
   vm.runInContext('CONFIG.items[0].price=999999;showSavedOrder()',f.context);
+  assert.match(el.innerHTML, /<h1>Đặt hàng thành công<\/h1>/);
   assert.ok(el.innerHTML.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));assert.ok(!el.innerHTML.includes('<script>'));assert.ok(el.innerHTML.includes('12 A &amp; B'));
   assert.ok(dl.innerHTML.includes('50000 VND'));assert.ok(dl.innerHTML.includes('75000 VND'));assert.ok(!dl.innerHTML.includes('999999'));
 });

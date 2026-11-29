@@ -68,7 +68,7 @@ async function run(){
   await screenshot('checkout-mobile');await noOverflow();await page.setViewportSize({width:1440,height:1000});await screenshot('checkout-desktop');
   await page.locator('[data-delivery]').click();await screenshot('address-selector');await page.locator('[data-close-delivery]').click();
   await form.locator('[name="confirm"]').check();await form.locator('[type="submit"]').click();await page.waitForURL('**/order-success.html?id=*');
-  await check('Order confirmation is visible',async()=>{assert.ok((await page.locator('#order-success').innerText()).includes('Đã lưu đơn hàng'));});await screenshot('order-success');
+  await check('Order confirmation is visible',async()=>{assert.ok((await page.locator('#order-success').innerText()).includes('Đặt hàng thành công'));});await screenshot('order-success');
   await go('account.html');await screenshot('account');assert.equal(await page.locator('.order-item-card').count(),1);
   await go('cart.html');await check('Unpurchased product remains after reload',async()=>{await page.reload();assert.equal(await page.locator('.basket-row').count(),1);assert.ok((await page.locator('.basket-row').innerText()).includes('Cà chua'));});
   for(const [file,name] of [['contact.html','contact']]){await go(file);await screenshot(name);await noOverflow();}

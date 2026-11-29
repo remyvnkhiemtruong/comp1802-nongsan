@@ -1,86 +1,175 @@
 <!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta property="og:title" content="Giỏ hàng · VƯỜN SỚM">
-  <meta property="og:description" content="Chọn sản phẩm trong giỏ, điều chỉnh số lượng và kiểm tra phí giao hàng.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#216b39">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chọn sản phẩm trong giỏ, điều chỉnh số lượng và kiểm tra phí giao hàng.">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <title>Giỏ hàng · VƯỜN SỚM</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/identity.css">
-  <script defer src="js/data.js"></script>
-  <script defer src="js/state.js"></script>
-  <script defer src="js/administrative-data.js"></script>
-  <script defer src="js/address.js"></script>
-  <script defer src="js/main.js"></script>
-  <script defer src="js/storefront.js"></script>
-</head>
-<body class="shop organic page-cart">
-  <a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
-
-  <header><div class="market-notice"><span>Phí giao hàng 25.000 ₫ · Miễn phí cho đơn trên 250.000 ₫</span><a href="cart.html">Xem giỏ hàng</a></div><div class="nav"><a class="brand" href="index.html">VƯỜN SỚM<small>Nông sản cho bữa cơm nhà</small></a><div class="market-search"><form class="header-search" action="products.html" method="get"><input type="search" name="q" aria-label="Tìm nông sản" placeholder="Tìm rau củ, trái cây, gạo…" autocomplete="off"><button type="submit">Tìm kiếm</button></form></div><div class="market-account"><a data-account-link href="login.html">Tài khoản</a><a href="cart.html" class="cart-link-btn">Giỏ hàng <span class="cart-count-badge">0</span></a></div></div><div class="nav-secondary"><button class="secondary" type="button" data-delivery>Chọn nơi giao hàng</button><nav class="market-menu" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="combos.html">Combo đi chợ</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a><a href="feedback.html">Góp ý</a></nav></div></header>
-
-  <main id="main"><noscript><p>Bật JavaScript để tìm kiếm, dùng giỏ hàng và đặt hàng.</p></noscript>
-    <div class="cart-page-heading">
-      <h1>Giỏ đi chợ</h1>
-      <a class="button secondary" href="products.html">Tiếp tục mua sắm</a>
-    </div>
-    <div id="basket">
-  @if (basket(); as state) {
-    @if (state.rows.length) {
-      <div class="cart-layout">
-        <section class="cart-lines" aria-label="Sản phẩm trong giỏ">
-          <div class="basket-head">
-            <label class="check-label"><input type="checkbox" data-pick-all [checked]="state.count === state.rows.length" [indeterminate]="state.count > 0 && state.count < state.rows.length"> Chọn tất cả ({{ state.rows.length }})</label>
-            <button type="button" class="secondary" data-remove-selected [disabled]="state.count === 0">Xóa đã chọn</button>
-          </div>
-          @for (row of state.rows; track row.id) {
-            <article class="basket-row">
-              <input type="checkbox" [attr.data-pick]="row.id" [attr.aria-label]="'Chọn ' + row.product.name" [checked]="row.selected">
-              <a [href]="itemUrl(row.id)"><img [src]="row.product.image" [alt]="row.product.name" width="80" height="80"></a>
-              <div class="basket-info">
-                <h2><a [href]="itemUrl(row.id)">{{ row.product.name }}</a></h2>
-                <p>{{ row.product.unit }} · {{ money(row.product.price) }}</p>
-                <div class="basket-qty-ctrl">
-                  <button type="button" [attr.data-qty]="row.id" data-delta="-1" [attr.aria-label]="'Giảm ' + row.product.name" [disabled]="row.qty === 1">−</button>
-                  <output aria-label="Số lượng">{{ row.qty }}</output>
-                  <button type="button" [attr.data-qty]="row.id" data-delta="1" [attr.aria-label]="'Tăng ' + row.product.name" [disabled]="row.qty === 50">+</button>
-                </div>
-              </div>
-              <div class="basket-price">
-                <strong>{{ money(row.product.price * row.qty) }}</strong>
-                <button type="button" class="secondary" [attr.data-remove]="row.id">Xóa</button>
-              </div>
-            </article>
-          }
-        </section>
-        <aside>
-          <div class="order-summary">
-            <h2>Tóm tắt đơn hàng</h2>
-            <dl>
-              <div><dt>Tiền hàng</dt><dd>{{ money(state.totals.subtotal) }}</dd></div>
-              <div><dt>Phí giao hàng</dt><dd>{{ money(state.totals.shipping) }}</dd></div>
-              <div class="summary-total"><dt>Tổng cộng</dt><dd>{{ money(state.totals.total) }}</dd></div>
-            </dl>
-            <p class="muted">Phí giao hàng 25.000 ₫. Miễn phí khi tiền hàng đã chọn trên 250.000 ₫.</p>
-          </div>
-          <p>{{ state.count }} sản phẩm được chọn</p>
-          <button type="button" id="to-checkout" [disabled]="state.count === 0">Tiến hành đặt hàng</button>
-        </aside>
+  <head>
+    <meta charset="utf-8">
+    <meta property="og:title" content="Giỏ hàng · VƯỜN SỚM">
+    <meta property="og:description" content="Chọn sản phẩm trong giỏ, điều chỉnh số lượng và kiểm tra phí giao hàng.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#216b39">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chọn sản phẩm trong giỏ, điều chỉnh số lượng và kiểm tra phí giao hàng.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <title>Giỏ hàng · VƯỜN SỚM</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/identity.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/state.js"></script>
+    <script defer src="js/administrative-data.js"></script>
+    <script defer src="js/address.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/storefront.js"></script>
+  </head>
+  <body class="shop organic page-cart">
+    <a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
+    <header>
+      <div class="market-notice">
+        <span>Phí giao hàng 25.000 ₫ · Miễn phí cho đơn trên 250.000 ₫</span>
+        <a href="cart.html">Xem giỏ hàng</a>
       </div>
-    } @else {
-      <div class="empty"><h2>Giỏ hàng đang trống</h2><p>Chọn vài món cho bữa cơm sắp tới.</p><a class="button" href="products.html">Đi chợ ngay</a></div>
-    }
-  }
-</div>
-    <p id="status" class="message" role="status" aria-live="polite"></p>
-  </main>
-
-  <footer><div><section><a class="brand" href="index.html">VƯỜN SỚM</a><p>Rau củ, trái cây và đặc sản cho bữa cơm gia đình.</p></section><nav aria-label="Hỗ trợ"><a href="combos.html">Combo đi chợ</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a><a href="feedback.html">Góp ý</a><a href="account.html">Đơn hàng của tôi</a></nav></div></footer><nav class="bottom-nav" aria-label="Điều hướng điện thoại"><a href="index.html">Trang chủ</a><a href="products.html">Danh mục</a><a href="cart.html">Giỏ hàng <span class="cart-count-badge">0</span></a><a href="account.html">Tài khoản</a></nav>
-</body>
+      <div class="nav">
+        <a class="brand" href="index.html">VƯỜN SỚM<small>Nông sản cho bữa cơm nhà</small></a>
+        <div class="market-search">
+          <form class="header-search" action="products.html" method="get">
+            <input type="search" name="q" aria-label="Tìm nông sản" placeholder="Tìm rau củ, trái cây, gạo…" autocomplete="off">
+            <button type="submit">Tìm kiếm</button>
+          </form>
+        </div>
+        <div class="market-account">
+          <a data-account-link href="login.html">Tài khoản</a>
+          <a href="cart.html" class="cart-link-btn">Giỏ hàng <span class="cart-count-badge">0</span></a>
+        </div>
+      </div>
+      <div class="nav-secondary">
+        <button class="secondary" type="button" data-delivery>Chọn nơi giao hàng</button>
+        <nav class="market-menu" aria-label="Điều hướng chính">
+          <a href="index.html">Trang chủ</a>
+          <a href="products.html">Sản phẩm</a>
+          <a href="combos.html">Combo đi chợ</a>
+          <a href="about.html">Giới thiệu</a>
+          <a href="contact.html">Liên hệ</a>
+          <a href="feedback.html">Góp ý</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <noscript><p>Bật JavaScript để tìm kiếm, dùng giỏ hàng và đặt hàng.</p></noscript>
+      <div class="cart-page-heading">
+        <h1>Giỏ đi chợ</h1>
+        <a class="button secondary" href="products.html">Tiếp tục mua sắm</a>
+      </div>
+      <div id="basket">
+        @if (basket(); as state) {
+          @if (state.rows.length) {
+            <div class="cart-layout">
+              <section class="cart-lines" aria-label="Sản phẩm trong giỏ">
+                <div class="basket-head">
+                  <label class="check-label">
+                    <input
+                      type="checkbox"
+                      data-pick-all
+                      [checked]="state.count === state.rows.length"
+                      [indeterminate]="state.count > 0 && state.count < state.rows.length"
+                    >
+                    Chọn tất cả ({{ state.rows.length }})
+                  </label>
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-remove-selected
+                    [disabled]="state.count === 0"
+                  >
+                    Xóa đã chọn
+                  </button>
+                </div>
+                @for (row of state.rows; track row.id) {
+                  <article class="basket-row">
+                    <input
+                      type="checkbox"
+                      [attr.data-pick]="row.id"
+                      [attr.aria-label]="'Chọn ' + row.product.name"
+                      [checked]="row.selected"
+                    >
+                    <a [href]="itemUrl(row.id)">
+                      <img [src]="row.product.image" [alt]="row.product.name" width="80" height="80">
+                    </a>
+                    <div class="basket-info">
+                      <h2><a [href]="itemUrl(row.id)">{{ row.product.name }}</a></h2>
+                      <p>{{ row.product.unit }} · {{ money(row.product.price) }}</p>
+                      <div class="basket-qty-ctrl">
+                        <button
+                          type="button"
+                          [attr.data-qty]="row.id"
+                          data-delta="-1"
+                          [attr.aria-label]="'Giảm ' + row.product.name"
+                          [disabled]="row.qty === 1"
+                        >
+                          −
+                        </button>
+                        <output aria-label="Số lượng">{{ row.qty }}</output>
+                        <button
+                          type="button"
+                          [attr.data-qty]="row.id"
+                          data-delta="1"
+                          [attr.aria-label]="'Tăng ' + row.product.name"
+                          [disabled]="row.qty === 50"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                    <div class="basket-price">
+                      <strong>{{ money(row.product.price * row.qty) }}</strong>
+                      <button type="button" class="secondary" [attr.data-remove]="row.id">Xóa</button>
+                    </div>
+                  </article>
+                }
+              </section>
+              <aside>
+                <div class="order-summary">
+                  <h2>Tóm tắt đơn hàng</h2>
+                  <dl>
+                    <div><dt>Tiền hàng</dt><dd>{{ money(state.totals.subtotal) }}</dd></div>
+                    <div><dt>Phí giao hàng</dt><dd>{{ money(state.totals.shipping) }}</dd></div>
+                    <div class="summary-total"><dt>Tổng cộng</dt><dd>{{ money(state.totals.total) }}</dd></div>
+                  </dl>
+                  <p class="muted">Phí giao hàng 25.000 ₫. Miễn phí khi tiền hàng đã chọn trên 250.000 ₫.</p>
+                </div>
+                <p>{{ state.count }} sản phẩm được chọn</p>
+                <button type="button" id="to-checkout" [disabled]="state.count === 0">Tiến hành đặt hàng</button>
+              </aside>
+            </div>
+          } @else {
+            <div class="empty">
+              <h2>Giỏ hàng đang trống</h2>
+              <p>Chọn vài món cho bữa cơm sắp tới.</p>
+              <a class="button" href="products.html">Đi chợ ngay</a>
+            </div>
+          }
+        }
+      </div>
+      <p id="status" class="message" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <div>
+        <section>
+          <a class="brand" href="index.html">VƯỜN SỚM</a>
+          <p>Rau củ, trái cây và đặc sản cho bữa cơm gia đình.</p>
+        </section>
+        <nav aria-label="Hỗ trợ">
+          <a href="combos.html">Combo đi chợ</a>
+          <a href="about.html">Giới thiệu</a>
+          <a href="contact.html">Liên hệ</a>
+          <a href="feedback.html">Góp ý</a>
+          <a href="account.html">Đơn hàng của tôi</a>
+        </nav>
+      </div>
+    </footer>
+    <nav class="bottom-nav" aria-label="Điều hướng điện thoại">
+      <a href="index.html">Trang chủ</a>
+      <a href="products.html">Danh mục</a>
+      <a href="cart.html">Giỏ hàng <span class="cart-count-badge">0</span></a>
+      <a href="account.html">Tài khoản</a>
+    </nav>
+  </body>
 </html>

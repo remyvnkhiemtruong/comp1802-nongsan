@@ -1,4 +1,5 @@
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +9,12 @@ const output = path.join(root, 'dist');
 const files = (await readdir(root)).filter(file => file.endsWith('.html'));
 const grid = await readFile(path.join(root, 'src/product-grid.html'), 'utf8');
 const pages = {};
+const scripts = (await readdir(path.join(root, 'js'))).filter(file => file.endsWith('.js')).sort();
+const hash = createHash('sha256');
+for (const file of [...files, ...scripts.map(file => 'js/' + file), 'src/app.mjs', 'src/product-grid.html', 'package-lock.json', 'scripts/build-site.mjs']) {
+  hash.update(await readFile(path.join(root, file)));
+}
+const version = '?v=' + hash.digest('hex').slice(0, 12);
 
 await mkdir(output, { recursive: true });
 await Promise.all(['css', 'fonts', 'images', 'js'].map(directory =>
@@ -18,7 +25,7 @@ await writeFile(path.join(output, 'css/bootstrap.min.css'),
   bootstrapCss.replace(/\/\*# sourceMappingURL=[^*]*\*\/\s*$/, '\n'));
 
 const initialScripts = ['data', 'state', 'administrative-data', 'address']
-  .map(name => '<script defer src="js/' + name + '.js"></script>').join('\n  ');
+  .map(name => '<script defer src="js/' + name + '.js' + version + '"></script>').join('\n  ');
 
 function bootstrapControls(markup) {
   return markup.replace(/<(input|select|textarea|button)\b([^>]*?)>/g, (tag, element, attributes) => {
@@ -47,7 +54,7 @@ for (const file of files) {
   const headWithoutScripts = head.replace(/^\s*<script[^>]*><\/script>/gm, '');
   const shell = headWithoutScripts.replace('</head>', [
     '  ' + initialScripts,
-    '  <script type="module" src="app.js"></script>',
+    '  <script type="module" src="app.js' + version + '"></script>',
     '</head>'
   ].join('\n')).replace(/<link rel="stylesheet"|<\/head>/, match =>
     '  <link rel="stylesheet" href="css/bootstrap.min.css">\n  ' + match

@@ -17,7 +17,9 @@ const scriptRoot = new URL(import.meta.url);
 function loadScript(name) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = new URL('js/' + name + '.js', scriptRoot);
+    const url = new URL('js/' + name + '.js', scriptRoot);
+    url.search = scriptRoot.search;
+    script.src = url.href;
     script.onload = resolve;
     script.onerror = reject;
     document.head.append(script);
@@ -107,4 +109,3 @@ class StorefrontPage {
 
 Component({ selector: 'vuon-som', imports: [NgTemplateOutlet], template: pages[page] ?? pages.index })(StorefrontPage);
 bootstrapApplication(StorefrontPage, { providers: [provideZonelessChangeDetection()] }).catch(console.error);
-

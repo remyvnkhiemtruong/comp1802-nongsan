@@ -1,16 +1,17 @@
-# VƯỜN SỚM — Website mua nông sản sạch
+# VƯỜN SỚM – Website mua nông sản sạch
 
-Kiểm thử trình duyệt và chụp ảnh có thể chạy bằng `node scripts/verify-browser.cjs` khi máy đã có Playwright và Chrome, đồng thời cho phép máy chủ HTTP local. Script dùng ngữ cảnh trình duyệt riêng, kiểm tra các chiều rộng 320–2560 px và lưu ảnh vào `docs/screenshots/`. Phiên triển khai hiện tại chưa chạy được bước này; xem `docs/TEST_REPORT.md`.
-
-Dự án học phần Thiết kế Web COMP1802, xây dựng bằng HTML5, CSS3 và JavaScript thuần. Website gồm 12 sản phẩm và 6 combo, tìm kiếm, lọc, giỏ hàng riêng, đặt hàng và tài khoản cục bộ. Không có backend hoặc thanh toán thật.
+Dự án học phần Thiết kế Web COMP1802 sử dụng Angular 21 và Bootstrap 5. Website có 12 sản phẩm, 6 combo, giỏ hàng riêng, đặt hàng và tài khoản cục bộ.
 
 ## Chạy local
 
+Yêu cầu Node.js 22.12 trở lên. Chạy:
+
 ```sh
-python -m http.server 8000
+npm install
+npm start
 ```
 
-Mở `http://localhost:8000`. Dùng localhost hoặc HTTPS; đăng ký và đổi mật khẩu cần Web Crypto. Không cần cài npm package để sử dụng website. Node.js chỉ dùng cho các công cụ phát triển và kiểm thử.
+Mở `http://127.0.0.1:8000`. Bản tĩnh được tạo trong `dist/`; có thể chạy riêng bước build bằng `npm run build`. Các tệp HTML tại thư mục gốc là mẫu Angular dùng để build.
 
 ## Luồng sử dụng
 
@@ -38,7 +39,8 @@ Mở `http://localhost:8000`. Dùng localhost hoặc HTTPS; đăng ký và đổ
 | `manage.html` | Liên kết cũ chuyển sang danh mục sản phẩm |
 | `js/data.js` | Danh mục sản phẩm và combo |
 | `js/state.js` | Giỏ, phiên, lưu trữ và khôi phục |
-| `js/main.js`, `js/storefront.js` | Render và thao tác các trang |
+| `src/app.mjs`, `src/product-grid.html` | Thành phần Angular, bộ lọc và lưới sản phẩm |
+| `js/main.js`, `js/storefront.js` | Xử lý giỏ hàng, đơn hàng, tài khoản và biểu mẫu |
 | `js/address.js` | Địa chỉ hai cấp và migration |
 | `data/`, `js/administrative-data.js` | Dữ liệu hành chính nguồn và bản dùng trên trình duyệt |
 | `css/`, `images/`, `fonts/` | Giao diện và tài nguyên cục bộ |
@@ -76,20 +78,16 @@ Bản dữ liệu hiện có 34 đơn vị cấp tỉnh và 3.321 đơn vị c�
 ## Kiểm thử
 
 ```sh
-node --check js/data.js
-node --check js/state.js
-node --check js/address.js
-node --check js/main.js
-node --check js/storefront.js
+npm test
 node scripts/build-administrative-data.cjs --check
-node --test tests/*.test.cjs
+npm run test:browser
 ```
 
-Kết quả lần nâng cấp hiện tại nằm trong [TEST_REPORT.md](docs/TEST_REPORT.md). [VERIFICATION.md](docs/VERIFICATION.md) là báo cáo phiên bản trước, không xác nhận giao diện hoặc tính năng mới. Kiểm tra trình duyệt, screenshot, responsive và Lighthouse phải thực hiện riêng trên bản mã mới.
+Kiểm thử trình duyệt cần Chrome và chạy trên bản build. Script kiểm tra các chiều rộng 320–2560 px và lưu ảnh vào `docs/screenshots/`.
 
 ## GitHub Pages
 
-Giữ workflow `.github/workflows/jekyll-gh-pages.yml`. Trong Settings → Pages chọn GitHub Actions. Các đường dẫn trang và tài nguyên là tương đối để hỗ trợ `/comp1802-nongsan/`. Không có bước build bắt buộc. Kiểm thử trước khi push nhánh được workflow theo dõi; push có thể kích hoạt triển khai.
+Workflow GitHub Actions cài phụ thuộc và build, kiểm thử rồi triển khai thư mục `dist/`. Trong Settings → Pages, chọn GitHub Actions. Bản build giữ các URL `.html` và dùng đường dẫn tương đối để hỗ trợ triển khai dưới `/comp1802-nongsan/`.
 
 ## Giới hạn và tài nguyên
 

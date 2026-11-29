@@ -29,7 +29,6 @@ const money = n => new Intl.NumberFormat('vi-VN', { style: 'currency', currency:
 const items = CONFIG.items;
 let cart = [];
 try { Store.migrate(); cart = Store.cart(); } catch { say('Không thể chuyển đổi hoặc đọc bộ nhớ. Dữ liệu cũ được giữ lại; hãy cho phép lưu trữ và tải lại trang.'); }
-const suggestions = CONFIG.buyingSuggestions || [];
 const normalizeSearch = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
 const matchesSearch = (p, q) => normalizeSearch([p.name, p.origin, p.legacyOrigin, p.category, p.description].join(' ')).includes(normalizeSearch(q));
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && !e.target.dataset.fallback) { e.target.dataset.fallback = 'true'; e.target.src = 'images/placeholder.svg'; } }, true);
@@ -44,30 +43,6 @@ function updateCartBadge() {
 }
 
 // Tạo thẻ hiển thị danh sách sản phẩm nông sản
-function cards(list, target) {
-  const el = $(target);
-  if (!el) return;
-  if (!list.length) {
-    el.innerHTML = `<div class="empty"><p>Chưa có nông sản phù hợp với tìm kiếm của bạn.</p><p>Thử tên khác hoặc xóa bớt bộ lọc.</p></div>`;
-    return;
-  }
-  el.innerHTML = list.map(p => `<article class="item" data-id="${p.id}"><a class="item-thumb" href="product.html?id=${p.id}"><img src="${esc(p.image)}" alt="${esc(p.name)}" width="320" height="320" loading="lazy"></a><div class="item-body"><small class="item-meta">${esc(p.unit)}</small><h3 class="item-title"><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3><p class="item-origin">${esc(p.origin)}</p><div class="item-foot"><span class="price">${money(p.price)}</span><button type="button" class="btn-add" data-add="${p.id}" aria-label="Thêm ${esc(p.name)} vào giỏ">+ Thêm</button></div></div></article>`).join('');
-}
-
-// Tạo thẻ hiển thị các "GỢI Ý NÊN MUA MÓN GÌ" (Shopping Combos / Recommendations)
-function renderBuyingSuggestions(list, target) {
-  const el = $(target);
-  if (!el) return;
-  el.innerHTML = list.map(sugg => {
-    const prods = (sugg.productIds || []).map(id=>items.find(p=>p.id===id)).filter(Boolean);
-    return `<article class="sugg-card"><div class="combo-images">${prods.map(p=>`<a href="product.html?id=${p.id}"><img src="${esc(p.image)}" alt="${esc(p.name)}" width="240" height="180" loading="lazy"></a>`).join('')}</div><div class="sugg-card-body"><h3>${esc(sugg.title)}</h3><p>${prods.map(p=>esc(p.name)+' · '+esc(p.unit)).join('<br>')}</p><div class="item-foot"><strong class="price">${money(prods.reduce((sum,p)=>sum+p.price,0))}</strong><button type="button" data-buy-combo="${sugg.productIds.join(',')}">Thêm combo</button></div></div></article>`;
-  }).join('');
-}
-
-// Hiển thị sản phẩm và gợi ý mua hàng ở trang chủ
-cards(items.slice(0, 8), '#featured');
-renderBuyingSuggestions(suggestions, '#combo-list');
-
 function redirectLegacyCombos() {
   if (location.pathname.endsWith('/products.html') && location.hash === '#combos') {
     location.replace('combos.html');
@@ -76,39 +51,6 @@ function redirectLegacyCombos() {
 redirectLegacyCombos();
 window.addEventListener('hashchange', redirectLegacyCombos);
 
-// Danh mục sản phẩm (Catalogue) & Lọc / Tìm kiếm
-function catalog(updateURL = true) {
-  if (!$('#catalog')) return;
-  const q=$('#search').value, category=$('#filter').value, origin=$('#origin-filter').value, sort=$('#sort').value;
-  const min=$('#min-price').value, max=$('#max-price').value;
-  let list=items.filter(p=>matchesSearch(p,q) && (!category || p.category===category) && (!origin || p.origin===origin) && (min==='' || p.price>=Number(min)) && (max==='' || p.price<=Number(max)));
-  if (sort==='asc') list.sort((a,b)=>a.price-b.price);
-  if (sort==='desc') list.sort((a,b)=>b.price-a.price);
-  if (sort==='az' || sort==='za') list.sort((a,b)=>a.name.localeCompare(b.name,'vi')*(sort==='za'?-1:1));
-  cards(list,'#catalog');
-  $('#result-count').textContent=`${list.length} sản phẩm`;
-  $('#active-filters').innerHTML=[['q',q],['category',category],['origin',origin],['min',min],['max',max]].filter(([,v])=>v).map(([k,v])=>`<button class="secondary filter-chip" type="button" data-clear-filter="${k}">${esc(v)} ×</button>`).join('');
-  if(updateURL){const params=new URLSearchParams(); for(const [k,v] of Object.entries({q,category,origin,sort:sort==='default'?'':sort,min,max}))if(v)params.set(k,v);const query=params.toString();history.pushState(null,'',location.pathname+(query?'?'+query:'')+location.hash);}
-}
-function restoreFilters(){
-  const params=new URLSearchParams(location.search);
-  for(const [key,id] of Object.entries({q:'search',category:'filter',origin:'origin-filter',sort:'sort',min:'min-price',max:'max-price'}))$('#'+id).value=params.get(key)||(key==='sort'?'default':'');
-  catalog(false);
-}
-if($('#catalog')){
-  $('#filter').innerHTML='<option value="">Tất cả danh mục</option>'+CONFIG.categories.map(c=>`<option>${esc(c)}</option>`).join('');
-  $('#origin-filter').innerHTML='<option value="">Tất cả xuất xứ</option>'+[...new Set(items.map(p=>p.origin))].sort((a,b)=>a.localeCompare(b,'vi')).map(o=>`<option>${esc(o)}</option>`).join('');
-  restoreFilters();
-  let debounce;
-  for(const id of ['search','filter','origin-filter','sort','min-price','max-price'])$('#'+id).addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>catalog(),id==='search'?180:0);});
-  $('#clear-filters').addEventListener('click',()=>{history.pushState(null,'',location.pathname);restoreFilters();});
-  $('#active-filters').addEventListener('click',e=>{const key=e.target.closest('[data-clear-filter]')?.dataset.clearFilter; if(!key)return;const ids={q:'search',category:'filter',origin:'origin-filter',min:'min-price',max:'max-price'};$('#'+ids[key]).value='';catalog();});
-  window.addEventListener('popstate',restoreFilters);
-}
-
-// ==========================================
-// TÍNH NĂNG: GỢI Ý HÔM NAY MUA MÓN GÌ KHI ẤN SEARCH
-// ==========================================
 function initSearchSuggestions() {
   const searchForms = $$('.header-search, .toolbar');
 
@@ -202,11 +144,15 @@ function initSearchSuggestions() {
         input.value = tagBtn.dataset.searchTag;
         dropdown.style.display = 'none';
         if (location.pathname.endsWith('products.html')) {
-          if ($('#search')) $('#search').value = tagBtn.dataset.searchTag;
-          catalog();
+          const search = $('#search');
+          if (search) {
+            search.value = tagBtn.dataset.searchTag;
+            search.dispatchEvent(new Event('input', { bubbles: true }));
+          }
         } else {
           location.href = 'products.html?q=' + encodeURIComponent(tagBtn.dataset.searchTag);
         }
+        dropdown.style.display = 'none';
         return;
       }
 

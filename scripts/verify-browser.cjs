@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const http=require('node:http');
+const {createServer}=require('./serve-site.cjs');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const screenshots=path.join(root,'docs','screenshots');
@@ -14,17 +14,6 @@ function playwright(){
   }
   throw Error('Playwright is not installed. Install it as a development tool, then rerun this script.');
 }
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.ttf':'font/ttf','.woff2':'font/woff2','.ico':'image/x-icon'};
-function createServer(){return http.createServer((req,res)=>{
-  try{
-    const url=new URL(req.url,'http://127.0.0.1:4173');
-    const relative=decodeURIComponent(url.pathname).replace(/^\/+/, '')||'index.html';
-    const file=path.resolve(root,relative);
-    const contained=file.startsWith(root+path.sep);
-    if(!contained||relative.split(/[\\/]/).some(p=>p.startsWith('.'))||!mime[path.extname(file)]||!fs.statSync(file).isFile())throw Error('Not found');
-    res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
-  }catch{res.writeHead(404,{'Content-Type':'text/plain'});res.end('Not found');}
-});}
 const widths=[320,360,375,390,414,430,600,768,820,1024,1280,1366,1440,1920,2560];
 const report={date:new Date().toISOString(),engine:process.env.BROWSER_ENGINE||'chromium',widths,checks:[],errors:[],screenshots:[]};
 let server,browser;

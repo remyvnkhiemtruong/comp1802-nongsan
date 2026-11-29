@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta property="og:title" content="Đặt hàng · Vườn Sớm">
-  <meta property="og:description" content="Kiểm tra sản phẩm và nhập địa chỉ giao hàng theo tỉnh, xã/phường để lưu đơn hàng trải nghiệm.">
+  <meta property="og:description" content="Kiểm tra sản phẩm và nhập địa chỉ giao hàng theo tỉnh, xã/phường để đặt hàng.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#216b39">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kiểm tra sản phẩm và nhập địa chỉ giao hàng theo tỉnh, xã/phường để lưu đơn hàng trải nghiệm.">
+  <meta name="description" content="Kiểm tra sản phẩm và nhập địa chỉ giao hàng theo tỉnh, xã/phường để đặt hàng.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <title>Đặt hàng · Vườn Sớm</title>
   <link rel="stylesheet" href="css/style.css">
@@ -25,7 +25,55 @@
 
   <header><div class="market-notice"><span>Phí giao hàng 25.000 ₫ · Miễn phí từ 200.000 ₫</span><a href="cart.html">Xem giỏ hàng</a></div><div class="nav"><a class="brand" href="index.html">VƯỜN SỚM<small>Nông sản cho bữa cơm nhà</small></a><div class="market-search"><form class="header-search" action="products.html" method="get"><input type="search" name="q" aria-label="Tìm nông sản" placeholder="Tìm rau củ, trái cây, gạo…" autocomplete="off"><button type="submit">Tìm kiếm</button></form></div><div class="market-account"><a data-account-link href="login.html">Tài khoản</a><a href="cart.html" class="cart-link-btn">Giỏ hàng <span class="cart-count-badge">0</span></a></div></div><div class="nav-secondary"><button class="secondary" type="button" data-delivery>Chọn nơi giao hàng</button><nav class="market-menu" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="combos.html">Combo đi chợ</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a><a href="feedback.html">Góp ý</a></nav></div></header>
 
-  <main id="main"><noscript><p>Bật JavaScript để tìm kiếm, dùng giỏ hàng và đặt hàng.</p></noscript><h1>Thông tin đặt hàng</h1><div id="checkout"></div><p id="status" class="message" role="status" aria-live="polite"></p></main>
+  <main id="main"><noscript><p>Bật JavaScript để tìm kiếm, dùng giỏ hàng và đặt hàng.</p></noscript><h1>Thông tin đặt hàng</h1><div id="checkout">
+  @if (checkout(); as state) {
+    @if (!state.user) {
+      <p>Đăng nhập để lưu đơn hàng và xem lại lịch sử.</p><a class="button" href="login.html?returnTo=checkout.html">Đăng nhập</a>
+    } @else if (!state.rows.length) {
+      <div class="empty"><h2>Chưa có sản phẩm để đặt</h2><a class="button" href="cart.html">Quay lại giỏ hàng</a></div>
+    } @else {
+      @for (user of [state.user]; track user.id) {
+        <nav class="breadcrumb" aria-label="Các bước đặt hàng"><a href="cart.html">Giỏ hàng</a><span>Thông tin giao hàng</span><span>Xác nhận</span></nav>
+        <div class="checkout-layout">
+          <form data-store-form="place-order" [attr.data-owner]="user.id">
+            <h2>Người nhận</h2>
+            <div class="form-grid">
+              <label>Họ và tên *<input name="name" maxlength="100" required autocomplete="name" [value]="user.name"></label>
+              <label>Số điện thoại *<input name="phone" type="tel" maxlength="20" required autocomplete="tel"></label>
+            </div>
+            <div class="address-fields">
+              <label>Tỉnh/Thành phố *<select name="provinceCode" required></select></label>
+              <label>Xã/Phường/Đặc khu *<select name="wardCode" required disabled></select></label>
+              <label class="full">Số nhà, đường, ấp/thôn/tổ dân phố *<input name="street" required maxlength="300" autocomplete="street-address"></label>
+            </div>
+            <label>Khung giờ nhận hàng<select name="timeslot"><option>Buổi sáng (08:00 - 11:30)</option><option>Buổi chiều (14:00 - 17:30)</option></select></label>
+            <label>Phương thức thanh toán<select name="payment"><option value="COD">Thanh toán khi nhận hàng</option></select></label>
+            <label>Ghi chú<input name="note" maxlength="1000"></label>
+            <label class="check-label"><input name="saveAddress" type="checkbox"> Lưu địa chỉ cho lần sau</label>
+            <label class="check-label"><input name="confirm" type="checkbox" required> Tôi đã kiểm tra sản phẩm, địa chỉ và tổng tiền.</label>
+            <button type="submit">Xác nhận đặt hàng</button>
+          </form>
+          <aside>
+            <div class="order-summary">
+              <h2>Tóm tắt đơn hàng</h2>
+              <dl>
+                <div><dt>Tiền hàng</dt><dd>{{ money(state.totals.subtotal) }}</dd></div>
+                <div><dt>Phí giao hàng</dt><dd>{{ money(state.totals.shipping) }}</dd></div>
+                <div class="summary-total"><dt>Tổng cộng</dt><dd>{{ money(state.totals.total) }}</dd></div>
+              </dl>
+              <p class="muted">Phí giao hàng 25.000 ₫. Miễn phí từ 200.000 ₫.</p>
+            </div>
+            <ul class="checkout-products">
+              @for (row of state.rows; track row.id) {
+                <li>{{ row.product.name }} x {{ row.qty }}<strong>{{ money(row.product.price * row.qty) }}</strong></li>
+              }
+            </ul>
+          </aside>
+        </div>
+      }
+    }
+  }
+</div><p id="status" class="message" role="status" aria-live="polite"></p></main>
 
   <footer><div><section><a class="brand" href="index.html">VƯỜN SỚM</a><p>Rau củ, trái cây và đặc sản cho bữa cơm gia đình.</p></section><nav aria-label="Hỗ trợ"><a href="combos.html">Combo đi chợ</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a><a href="feedback.html">Góp ý</a><a href="account.html">Đơn hàng của tôi</a></nav></div></footer><nav class="bottom-nav" aria-label="Điều hướng điện thoại"><a href="index.html">Trang chủ</a><a href="products.html">Danh mục</a><a href="cart.html">Giỏ hàng <span class="cart-count-badge">0</span></a><a href="account.html">Tài khoản</a></nav>
 </body>

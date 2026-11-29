@@ -47,8 +47,8 @@ const Address = (() => {
     // Restoring is explicit; do not immediately migrate the restored records again.
     Store.write('address-migration-v1',true);
   }
-  function fields(value = {}) {
-    return `<div class="address-fields"><label>Tìm tỉnh/thành phố<input type="search" data-province-search autocomplete="off" placeholder="Nhập tên có dấu hoặc không dấu"></label><label>Tỉnh/Thành phố *<select name="provinceCode" required><option value="">Chọn tỉnh/thành phố</option></select></label><label>Tìm xã/phường/đặc khu<input type="search" data-ward-search autocomplete="off" placeholder="Nhập tên địa phương"></label><label>Xã/Phường/Đặc khu *<select name="wardCode" required disabled><option value="">Chọn địa phương</option></select></label><label class="full">Số nhà, đường, ấp/thôn/tổ dân phố *<input name="street" required maxlength="300" autocomplete="street-address"></label></div>`;
+  function fields() {
+    return `<div class="address-fields"><label>Tỉnh/Thành phố *<select class="form-select" name="provinceCode" required><option value="">Chọn tỉnh/thành phố</option></select></label><label>Xã/Phường/Đặc khu *<select class="form-select" name="wardCode" required disabled><option value="">Chọn địa phương</option></select></label><label class="full">Số nhà, đường, ấp/thôn/tổ dân phố *<input class="form-control" name="street" required maxlength="300" autocomplete="street-address"></label></div>`;
   }
   function bind(form, value = {}) {
     form.addressController?.abort();
@@ -57,25 +57,19 @@ const Address = (() => {
     const listenerOptions = {signal:controller.signal};
     const p = form.elements.provinceCode, w = form.elements.wardCode;
     if (!p || !w) return;
-    const ps = form.querySelector('[data-province-search]'), ws = form.querySelector('[data-ward-search]');
     function options(select, list, selected, first) {
       select.replaceChildren(new Option(first, ''));
       for (const item of list) select.add(new Option(item.name,item.code,false,item.code===selected));
     }
     function wards(selected = '') {
-      options(w,ADMIN_DATA.wards.filter(x=>x.provinceCode===p.value && normalize(x.name).includes(normalize(ws.value))),selected,'Chọn địa phương');
+      options(w,ADMIN_DATA.wards.filter(x=>x.provinceCode===p.value),selected,'Chọn địa phương');
       w.disabled = !p.value;
     }
-    function provinces() {
-      const selected = p.value || value.provinceCode;
-      options(p,ADMIN_DATA.provinces.filter(x=>normalize(x.name).includes(normalize(ps.value))),selected,'Chọn tỉnh/thành phố');
-      wards(w.value);
-    }
-    provinces(); wards(value.wardCode);
+    const provinceCode = province(value.provinceCode) ? value.provinceCode : '79';
+    options(p, ADMIN_DATA.provinces, provinceCode, 'Chọn tỉnh/thành phố');
+    wards(value.wardCode);
     form.elements.street.value = typeof value.street === 'string' ? value.street : '';
-    p.addEventListener('change',()=>{ ws.value=''; wards(); },listenerOptions);
-    ps.addEventListener('input',provinces,listenerOptions);
-    ws.addEventListener('input',()=>wards(w.value),listenerOptions);
+    p.addEventListener('change', () => wards(), listenerOptions);
   }
   return {normalize, province, ward, valid, format, convert, migrate, restoreBackup, fields, bind};
 })();

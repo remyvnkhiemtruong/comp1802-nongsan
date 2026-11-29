@@ -30,7 +30,54 @@
       <h1>Giỏ đi chợ</h1>
       <a class="button secondary" href="products.html">Tiếp tục mua sắm</a>
     </div>
-    <div id="basket"></div>
+    <div id="basket">
+  @if (basket(); as state) {
+    @if (state.rows.length) {
+      <div class="cart-layout">
+        <section class="cart-lines" aria-label="Sản phẩm trong giỏ">
+          <div class="basket-head">
+            <label class="check-label"><input type="checkbox" data-pick-all [checked]="state.count === state.rows.length" [indeterminate]="state.count > 0 && state.count < state.rows.length"> Chọn tất cả ({{ state.rows.length }})</label>
+            <button type="button" class="secondary" data-remove-selected [disabled]="state.count === 0">Xóa đã chọn</button>
+          </div>
+          @for (row of state.rows; track row.id) {
+            <article class="basket-row">
+              <input type="checkbox" [attr.data-pick]="row.id" [attr.aria-label]="'Chọn ' + row.product.name" [checked]="row.selected">
+              <a [href]="itemUrl(row.id)"><img [src]="row.product.image" [alt]="row.product.name" width="80" height="80"></a>
+              <div class="basket-info">
+                <h2><a [href]="itemUrl(row.id)">{{ row.product.name }}</a></h2>
+                <p>{{ row.product.unit }} · {{ money(row.product.price) }}</p>
+                <div class="basket-qty-ctrl">
+                  <button type="button" [attr.data-qty]="row.id" data-delta="-1" [attr.aria-label]="'Giảm ' + row.product.name" [disabled]="row.qty === 1">−</button>
+                  <output aria-label="Số lượng">{{ row.qty }}</output>
+                  <button type="button" [attr.data-qty]="row.id" data-delta="1" [attr.aria-label]="'Tăng ' + row.product.name" [disabled]="row.qty === 50">+</button>
+                </div>
+              </div>
+              <div class="basket-price">
+                <strong>{{ money(row.product.price * row.qty) }}</strong>
+                <button type="button" class="secondary" [attr.data-remove]="row.id">Xóa</button>
+              </div>
+            </article>
+          }
+        </section>
+        <aside>
+          <div class="order-summary">
+            <h2>Tóm tắt đơn hàng</h2>
+            <dl>
+              <div><dt>Tiền hàng</dt><dd>{{ money(state.totals.subtotal) }}</dd></div>
+              <div><dt>Phí giao hàng</dt><dd>{{ money(state.totals.shipping) }}</dd></div>
+              <div class="summary-total"><dt>Tổng cộng</dt><dd>{{ money(state.totals.total) }}</dd></div>
+            </dl>
+            <p class="muted">Phí giao hàng 25.000 ₫. Miễn phí từ 200.000 ₫.</p>
+          </div>
+          <p>{{ state.count }} sản phẩm được chọn</p>
+          <button type="button" id="to-checkout" [disabled]="state.count === 0">Tiến hành đặt hàng</button>
+        </aside>
+      </div>
+    } @else {
+      <div class="empty"><h2>Giỏ hàng đang trống</h2><p>Chọn vài món cho bữa cơm sắp tới.</p><a class="button" href="products.html">Đi chợ ngay</a></div>
+    }
+  }
+</div>
     <p id="status" class="message" role="status" aria-live="polite"></p>
   </main>
 

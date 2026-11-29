@@ -32,7 +32,27 @@
       <p>Xem các món trong từng combo và thêm cả bộ vào giỏ chỉ với một lần bấm.</p>
     </div>
     <noscript><p>Bật JavaScript để xem và thêm combo vào giỏ.</p></noscript>
-    <div id="combo-list" class="suggestions-grid"></div>
+    <div id="combo-list" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 combo-bootstrap bootstrap-layout">
+      @for (combo of combos; track combo.title) {
+        <div class="col d-flex">
+          <article class="sugg-card w-100">
+            <div class="combo-images">
+              @for (product of combo.products; track product.id) {
+                <a [href]="itemUrl(product.id)"><img [src]="product.image" [alt]="product.name" width="240" height="180" loading="lazy"></a>
+              }
+            </div>
+            <div class="sugg-card-body">
+              <h3>{{ combo.title }}</h3>
+              <p>@for (product of combo.products; track product.id) {<span class="d-block">{{ product.name }} · {{ product.unit }}</span>}</p>
+              <div class="item-foot">
+                <strong class="price">{{ money(comboPrice(combo.products)) }}</strong>
+                <button type="button" [attr.data-buy-combo]="combo.productIds.join(',')">Thêm combo</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
     <p id="status" class="message" role="status" aria-live="polite"></p>
   </main>
 

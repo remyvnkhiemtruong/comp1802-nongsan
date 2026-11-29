@@ -444,6 +444,13 @@ main {
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
 }
+.combo-bootstrap.row {
+  border: 0;
+  padding: 0;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+}
 .sugg-card {
   display:flex;
   flex-direction:column;
@@ -1538,4 +1545,16 @@ dialog {
     animation:none!important;
     transition:none!important;
   }
+}
+
+/* Let Bootstrap control gutters and column widths in Angular product grids. */
+.row.bootstrap-layout {
+  column-gap: 0;
+  row-gap: 0;
+  border-bottom: 0;
+  padding-block: 0;
+}
+
+.row.bootstrap-layout > .col {
+  min-width: 0;
 }

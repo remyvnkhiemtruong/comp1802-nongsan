@@ -1,0 +1,26 @@
+<ng-template #productGrid let-products>
+  @if (products.length) {
+    <div class="row row-cols-2 row-cols-md-3 g-3 bootstrap-layout">
+      @for (product of products; track product.id) {
+        <div class="col">
+          <article class="item h-100">
+            <a class="item-thumb" [href]="itemUrl(product.id)">
+              <img [src]="product.image" [alt]="product.name" width="320" height="320" loading="lazy">
+            </a>
+            <div class="item-body">
+              <small class="item-meta">{{ product.unit }}</small>
+              <h3 class="item-title"><a [href]="itemUrl(product.id)">{{ product.name }}</a></h3>
+              <p class="item-origin">{{ product.origin }}</p>
+              <div class="item-foot">
+                <span class="price">{{ money(product.price) }}</span>
+                <button type="button" class="btn-add" [attr.data-add]="product.id" [attr.aria-label]="'Thêm ' + product.name + ' vào giỏ'">+ Thêm</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty"><p>Chưa có nông sản phù hợp với tìm kiếm của bạn.</p><p>Thử tên khác hoặc xóa bớt bộ lọc.</p></div>
+  }
+</ng-template>

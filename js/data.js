@@ -311,3 +311,5 @@ const CONFIG = {
     }
   ]
 };
+
+globalThis.vuonSomCatalog = CONFIG;

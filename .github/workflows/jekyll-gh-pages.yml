@@ -24,6 +24,8 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
+    outputs:
+      storefront_script: ${{ steps.storefront.outputs.script }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -34,11 +36,15 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Test
         run: npm test
       - name: Build storefront
-        run: npm run build
+        id: storefront
+        run: |
+          npm run build
+          script=$(grep -oE 'app\.js\?v=[0-9a-f]+' dist/products.html)
+          echo "script=$script" >> "$GITHUB_OUTPUT"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -55,3 +61,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Verify the public storefront
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+          STOREFRONT_SCRIPT: ${{ needs.build.outputs.storefront_script }}
+        run: |
+          set -euo pipefail
+          base="${PAGES_URL%/}"
+          for attempt in {1..12}; do
+            if products=$(curl -fsSL --max-time 15 "$base/products.html?check=$GITHUB_SHA") &&
+               cart=$(curl -fsSL --max-time 15 "$base/cart.html?check=$GITHUB_SHA") &&
+               [[ "$products" == *'data-page="products"'* && "$cart" == *'data-page="cart"'* ]] &&
+               [[ -n "$STOREFRONT_SCRIPT" && "$products" == *"src=\"$STOREFRONT_SCRIPT\""* && "$cart" == *"src=\"$STOREFRONT_SCRIPT\""* ]] &&
+               curl -fsSL --max-time 15 "$base/$STOREFRONT_SCRIPT" -o /dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::GitHub Pages did not serve the Angular storefront and its bundle.'
+          exit 1

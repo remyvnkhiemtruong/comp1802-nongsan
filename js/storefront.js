@@ -7,7 +7,7 @@ const selectedItems = current => {
 const selectionKey = () => 'selection:' + Store.cartName(Store.user());
 function summaryMarkup(value) {
   const t=Store.totals(value);
-  return `<div class="order-summary"><h2>Tóm tắt đơn hàng</h2><dl><div><dt>Tiền hàng</dt><dd>${money(t.subtotal)}</dd></div><div><dt>Phí giao hàng</dt><dd>${t.shipping?money(t.shipping):'0 ₫'}</dd></div><div class="summary-total"><dt>Tổng cộng</dt><dd>${money(t.total)}</dd></div></dl><p class="muted">Phí giao hàng 25.000 ₫. Miễn phí từ 200.000 ₫.</p></div>`;
+  return `<div class="order-summary"><h2>Tóm tắt đơn hàng</h2><dl><div><dt>Tiền hàng</dt><dd>${money(t.subtotal)}</dd></div><div><dt>Phí giao hàng</dt><dd>${t.shipping?money(t.shipping):'0 ₫'}</dd></div><div class="summary-total"><dt>Tổng cộng</dt><dd>${money(t.total)}</dd></div></dl><p class="muted">Phí giao hàng 25.000 ₫. Miễn phí cho đơn trên 250.000 ₫.</p></div>`;
 }
 function renderBasket() {
   if (!$('#basket')) return;

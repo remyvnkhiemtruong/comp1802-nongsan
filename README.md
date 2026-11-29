@@ -17,7 +17,7 @@ Mở `http://127.0.0.1:8000`. Bản tĩnh được tạo trong `dist/`; có th�
 
 1. Tìm bằng tên, danh mục hoặc xuất xứ, có dấu hoặc không dấu. Trang sản phẩm hỗ trợ bộ lọc giá, xuất xứ và sắp xếp theo tên/giá; trạng thái lọc được lưu trong URL.
 2. Mở trang chi tiết, thêm từng sản phẩm hoặc một combo vào giỏ. Số lượng mỗi loại từ 1 đến 50; giá combo bằng tổng các món thành phần.
-3. Trong `cart.html`, chọn các món muốn đặt, điều chỉnh số lượng hoặc xóa. Đơn dưới 200.000 ₫ có phí 25.000 ₫; từ 200.000 ₫ miễn phí.
+3. Trong `cart.html`, chọn các món muốn đặt, điều chỉnh số lượng hoặc xóa. Đơn đến 250.000 ₫ có phí 25.000 ₫; trên 250.000 ₫ miễn phí.
 4. Đăng nhập bằng tên/email bất kỳ và mật khẩu không rỗng. Không cần tài khoản thật; mật khẩu nhập khi đăng nhập demo không được lưu. Cùng tên được chuẩn hóa sẽ mở lại cùng hồ sơ cục bộ.
 5. Điền người nhận và địa chỉ hai cấp tại `checkout.html`, kiểm tra đơn rồi xác nhận. Chỉ các món được đặt bị lấy khỏi giỏ; các món khác được giữ lại. Xem xác nhận và lịch sử trong tài khoản.
 6. Tài khoản hỗ trợ đổi họ tên, lưu địa chỉ và xem đơn. Tài khoản đăng ký theo luồng cũ vẫn có chức năng đổi mật khẩu. Góp ý và liên hệ được lưu cục bộ.

@@ -97,7 +97,7 @@ const Store = (() => {
   }
   function totals(value) {
     const subtotal = normalize(value).reduce((s,x) => s + CONFIG.items.find(p=>p.id===x.id).price*x.qty, 0);
-    const shipping = subtotal && subtotal < 200000 ? 25000 : 0;
+    const shipping = subtotal && subtotal <= 250000 ? 25000 : 0;
     return {subtotal, shipping, total:subtotal+shipping};
   }
   async function digest(password, salt, version) {

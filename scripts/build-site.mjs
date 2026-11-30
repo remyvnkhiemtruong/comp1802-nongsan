@@ -8,12 +8,14 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const output = path.join(root, 'dist');
 const files = (await readdir(root)).filter(file => file.endsWith('.html'));
 const grid = await readFile(path.join(root, 'src/product-grid.html'), 'utf8');
+const footer = await readFile(path.join(root, 'src/site-footer.html'), 'utf8');
 const pages = {};
 const scripts = (await readdir(path.join(root, 'js'))).filter(file => file.endsWith('.js')).sort();
 const hash = createHash('sha256');
 for (const file of [...files, ...scripts.map(file => 'js/' + file), 'src/app.mjs', 'src/product-grid.html', 'package-lock.json', 'scripts/build-site.mjs']) {
   hash.update(await readFile(path.join(root, file)));
 }
+hash.update(footer);
 const version = '?v=' + hash.digest('hex').slice(0, 12);
 
 await mkdir(output, { recursive: true });
@@ -48,7 +50,8 @@ for (const file of files) {
   const [, head, bodyAttributes, body] = html.match(/^([\s\S]*?)<body([^>]*)>([\s\S]*?)<\/body>\s*<\/html>\s*$/i);
   const notice = body.match(/<noscript>[\s\S]*?<\/noscript>/)?.[0] ??
     '<noscript><p class="container py-4">Vui lòng bật JavaScript để sử dụng Vườn Sớm.</p></noscript>';
-  pages[page] = bootstrapControls(body.replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
+  pages[page] = bootstrapControls(body.replace('<!-- site-footer -->', () => footer.trimEnd())
+    .replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
     .replace(/@(?!for\s*\(|if\s*\(|else\b)/g, '&#64;') + grid);
 
   const headWithoutScripts = head.replace(/^\s*<script[^>]*><\/script>/gm, '');
